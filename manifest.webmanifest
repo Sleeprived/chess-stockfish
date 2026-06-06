@@ -1,0 +1,14 @@
+{
+  "name": "Chess vs Stockfish",
+  "short_name": "Chess",
+  "description": "Play chess against Stockfish, fully in your browser.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#262421",
+  "theme_color": "#262421",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
