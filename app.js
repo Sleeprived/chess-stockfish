@@ -6,6 +6,8 @@
  * existing lines is deterministic (a redone engine reply is always the same).
  */
 
+import { Chess } from "./vendor/chess.js";
+
 const FILES = "abcdefgh";
 const GLYPHS = { p: "♟", r: "♜", n: "♞", b: "♝", q: "♛", k: "♚" };
 
