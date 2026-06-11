@@ -1,7 +1,7 @@
 /* Service worker: cache the app shell + engine so it works offline after the
  * first load (and so the ~40 MB net is only downloaded once). Cache-first. */
 
-const CACHE = "chess-sf-v1";
+const CACHE = "chess-sf-v2";
 const ASSETS = [
   ".",
   "index.html",

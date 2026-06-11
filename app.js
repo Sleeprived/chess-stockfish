@@ -285,7 +285,6 @@ const colorSelect = document.getElementById("color");
 const undoBtn = document.getElementById("undo");
 const redoBtn = document.getElementById("redo");
 const hintBtn = document.getElementById("hint");
-const evalWhite = document.getElementById("evalWhite");
 const evalNum = document.getElementById("evalNum");
 const timelineEl = document.getElementById("timeline");
 const promoOverlay = document.getElementById("promoOverlay");
@@ -299,8 +298,10 @@ function lastMoveSquares() {
 function renderEval() {
   const bar = document.getElementById("evalbar");
   bar.classList.toggle("flip", flipped);
-  if (!evalData) { evalWhite.style.height = "50%"; evalNum.textContent = "…"; return; }
-  evalWhite.style.height = Math.max(0, Math.min(100, evalData.win_white)) + "%";
+  // --win drives the white share: height of the vertical bar on desktop,
+  // width of the horizontal bar on phones (see style.css media query).
+  if (!evalData) { bar.style.setProperty("--win", "50%"); evalNum.textContent = "…"; return; }
+  bar.style.setProperty("--win", Math.max(0, Math.min(100, evalData.win_white)) + "%");
   evalNum.textContent = evalData.label;
 }
 
@@ -340,8 +341,6 @@ function renderTimeline() {
     });
     timelineEl.appendChild(row);
   });
-  const cur = timelineEl.querySelector(".current");
-  if (cur) cur.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 
 function render() {
